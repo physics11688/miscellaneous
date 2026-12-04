@@ -231,8 +231,19 @@ printpath() {
 }
 
 
+prompt_host='%m'
+
+if [[ $OSTYPE == darwin* ]]; then
+    prompt_host='Mac'
+elif [[ $OSTYPE == linux* && -n ${WSL_DISTRO_NAME:-} ]]; then
+    prompt_host='WSL'
+elif [[ $OSTYPE == linux* && -r /proc/device-tree/model ]] &&
+     grep -aq '^Raspberry Pi' /proc/device-tree/model; then
+    prompt_host='raspberry_pi'
+fi
+
 PROMPT='
-[%B%F{cyan}%n%f%b@Mac:%F{yellow}%~%f]
+[%B%F{cyan}%n%f%b@'"$prompt_host"':%F{yellow}%~%f]
 %B%F{red}$%f%b '
 
 # prompt adam1
