@@ -37,13 +37,6 @@ function PrintPath {
 Set-Alias path PrintPath
 
 
-
-# sudo
-function CustomSudo () {
-    Start-Process wt -ArgumentList "-p PowerShell" -Verb runas
-}
-Set-Alias sudo CustomSudo
-
 function CustomHosts () {
     Start-Process code C:\Windows\System32\drivers\etc\hosts -verb runas
 }
